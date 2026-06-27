@@ -1,0 +1,138 @@
+     <div class="bg-tertiary text-on-surface font-body-md min-h-screen flex flex-col overflow-x-hidden select-none relative w-full">
+      
+      <header class="bg-tertiary backdrop-blur-md shadow-lg flex justify-between items-center w-full px-md md:px-lg h-16 fixed top-0 left-0 z-50 border-b border-white/5">
+        <div class="text-xl md:text-h3 font-bold text-secondary-fixed-dim tracking-tight">Flash Clash</div>
+        <div class="flex items-center gap-sm md:gap-md">
+          <span class="material-symbols-outlined text-secondary-fixed-dim">timer</span>
+          <span class="text-xl md:text-h3 font-bold text-secondary-fixed-dim" id="match-timer-text">10s</span>
+        </div>
+        <div class="w-10"></div>
+      </header>
+
+      <div class="fixed top-16 left-0 w-full h-1.5 bg-white/5 z-50">
+        <div class="h-full bg-secondary-fixed-dim shadow-[0_0_8px_rgba(0,218,243,0.5)] timer-animation"></div>
+      </div>
+
+      <main class="flex-grow pt-24 pb-32 px-md md:px-margin max-w-5xl mx-auto w-full flex flex-col md:justify-center items-center relative gap-md md:gap-xl">
+        
+        <div class="w-full flex flex-col md:contents gap-sm">
+          
+          <div class="w-full md:w-48 flex flex-col md:fixed md:left-gutter md:top-1/2 md:-translate-y-1/2 z-30">
+            <div class="glass-panel p-sm md:p-md rounded-xl shadow-2xl border-l-4 border-emerald-500/50 relative overflow-hidden correct-flash flex items-center md:block justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-surface-container-high overflow-hidden shadow-inner border border-white/10 flex-shrink-0">
+                  <img alt="Chinedu Profile" class="w-full h-full object-cover" src="${activeUser.avatar}" />
+                </div>
+                <div>
+                  <p class="text-xs md:text-label-sm font-semibold text-on-surface-variant">${activeUser.username}</p>
+                  <p class="text-base md:text-h3 font-bold text-white">${activeUser.score}</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end md:items-start md:mt-sm">
+                <div class="flex items-center gap-xs text-emerald-400">
+                  <span class="material-symbols-outlined text-[16px] md:text-[18px] drop-shadow-[0_0_5px_rgba(52,211,153,0.5)]" style="font-variation-settings: 'FILL' 1">check_circle</span>
+                  <span class="text-[11px] md:text-label-sm font-bold">Correct! +50</span>
+                </div>
+                <div class="mt-xs w-24 md:w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] w-[75%]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full md:w-48 flex flex-col md:fixed md:right-gutter md:top-1/2 md:-translate-y-1/2 z-30">
+            <div class="glass-panel p-sm md:p-md rounded-xl shadow-2xl border-r-4 border-secondary-fixed-dim/50 flex items-center md:block justify-between gap-md">
+              <div class="flex md:flex-row-reverse items-center gap-sm text-left md:text-right">
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-surface-container-high overflow-hidden shadow-inner border border-white/10 flex-shrink-0">
+                  <img alt="Amaka Profile" class="w-full h-full object-cover" src="${opponentUser.avatar}" />
+                </div>
+                <div>
+                  <p class="text-xs md:text-label-sm font-semibold text-on-surface-variant">${opponentUser.username}</p>
+                  <p class="text-base md:text-h3 font-bold text-white">${opponentUser.score}</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end md:mt-sm">
+                <div class="flex items-center justify-end gap-sm py-0.5 px-md rounded-lg opponent-status-pulse border border-secondary-fixed-dim/20">
+                  <span class="text-[10px] md:text-label-sm text-secondary-fixed-dim font-semibold italic whitespace-nowrap">Opponent answered!</span>
+                  <span class="material-symbols-outlined text-secondary-fixed-dim text-[16px] md:text-[18px]">done_all</span>
+                </div>
+                <div class="mt-xs w-24 md:w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-fixed-dim shadow-[0_0_8px_rgba(0,218,243,0.6)] w-[65%]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full flex flex-col gap-md md:gap-lg z-20">
+          
+          <div class="bg-tertiary backdrop-blur-xl p-md md:p-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary-fixed-dim/10 rounded-full blur-[80px]"></div>
+            <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+            
+            <div class="flex justify-between items-center mb-md relative z-10">
+              <span class="px-md py-0.5 bg-secondary-fixed-dim/20 text-secondary-fixed-dim rounded-full text-[11px] md:text-label-sm font-bold border border-secondary-fixed-dim/30">${formattedSubject}</span>
+              <span class="text-on-surface-variant text-[11px] md:text-label-sm font-medium">Question 12 of 20</span>
+            </div>
+            
+            <h2 class="text-xl sm:text-2xl md:text-h2 font-bold mb-md text-white relative z-10 leading-snug">
+              Evaluate the triple integral of $f(x, y, z) = z$ over the region $E$ bounded by the cylinder $x^2 + y^2 = 1$ and the planes $z = 0$ and $z = x + 2$.
+            </h2>
+            
+            <div class="p-sm md:p-md glass-panel rounded-xl flex items-center gap-sm md:gap-md relative z-10">
+              <span class="material-symbols-outlined text-secondary-fixed-dim">stars</span>
+              <p class="text-xs md:text-body-md text-on-surface-variant leading-relaxed">
+                Round Bonus: Solve in under 5s for <span class="text-secondary-fixed-dim font-bold drop-shadow-[0_0_5px_rgba(0,218,243,0.4)]">2x multiplier</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-sm md:gap-md answer-options-grid">
+            
+            <button class="option-btn group glass-panel p-md md:p-lg rounded-xl hover:border-secondary-fixed-dim/60 hover:bg-white/5 transition-all duration-300 text-left flex items-center gap-md shadow-xl active:scale-[0.98]">
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/10 flex items-center justify-center font-bold text-sm md:text-base text-on-surface-variant group-hover:bg-secondary-fixed-dim group-hover:text-black transition-colors flex-shrink-0">A</div>
+              <span class="text-base md:text-h3 font-medium text-on-surface group-hover:text-white">2π</span>
+            </button>
+
+            <button class="option-btn group glass-panel p-md md:p-lg rounded-xl hover:border-secondary-fixed-dim/60 hover:bg-white/5 transition-all duration-300 text-left flex items-center gap-md shadow-xl active:scale-[0.98]">
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/10 flex items-center justify-center font-bold text-sm md:text-base text-on-surface-variant group-hover:bg-secondary-fixed-dim group-hover:text-black transition-colors flex-shrink-0">B</div>
+              <span class="text-base md:text-h3 font-medium text-on-surface group-hover:text-white">9π/4</span>
+            </button>
+
+            <button class="option-btn group bg-emerald-500/10 p-md md:p-lg rounded-xl border-2 border-emerald-500/60 text-left flex items-center gap-md shadow-[0_0_20px_rgba(16,185,129,0.15)] active:scale-[0.98] transition-all">
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-sm md:text-base text-white shadow-[0_0_10px_rgba(16,185,129,0.4)] flex-shrink-0">C</div>
+              <div class="flex-grow">
+                <span class="text-base md:text-h3 font-bold text-white">5π/2</span>
+              </div>
+              <span class="material-symbols-outlined text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]" style="font-variation-settings: 'FILL' 1">check_circle</span>
+            </button>
+
+            <button class="option-btn group glass-panel p-md md:p-lg rounded-xl hover:border-secondary-fixed-dim/60 hover:bg-white/5 transition-all duration-300 text-left flex items-center gap-md shadow-xl active:scale-[0.98]">
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/10 flex items-center justify-center font-bold text-sm md:text-base text-on-surface-variant group-hover:bg-secondary-fixed-dim group-hover:text-black transition-colors flex-shrink-0">D</div>
+              <span class="text-base md:text-h3 font-medium text-on-surface group-hover:text-white">4π</span>
+            </button>
+
+          </div>
+        </div>
+      </main>
+
+      <footer class="fixed bottom-0 left-0 w-full p-md flex justify-center items-center gap-lg bg-gradient-to-t from-black to-transparent pointer-events-none z-40">
+        <div class="pointer-events-auto bg-tertiary backdrop-blur-xl px-lg md:px-xl py-sm rounded-full flex items-center gap-md md:gap-xl shadow-2xl border border-white/10">
+          <div class="flex items-center gap-xs md:gap-sm group cursor-pointer" id="arena-chat-btn">
+            <span class="material-symbols-outlined text-secondary-fixed-dim group-hover:scale-110 transition-transform">chat</span>
+            <span class="text-[10px] md:text-label-sm font-bold text-secondary-fixed-dim uppercase tracking-widest">Quick Chat</span>
+          </div>
+          <div class="h-6 w-px bg-white/10"></div>
+          <div id="forfeit-btn" class="flex items-center gap-xs md:gap-sm group cursor-pointer">
+            <span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">flag</span>
+            <span class="text-[10px] md:text-label-sm font-bold text-error uppercase tracking-widest">Forfeit</span>
+          </div>
+        </div>
+      </footer>
+
+      <div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(0, 218, 243, 0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+    </div>
+  

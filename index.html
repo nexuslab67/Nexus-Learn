@@ -1,0 +1,133 @@
+<!doctype html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Discovery | Student Hub</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Icons -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="global.css" />
+</head>
+
+<body
+  class="bg-surface-subtle text-text-main font-body-md selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+  <!-- Collapsible Sidebar -->
+  <aside id="main-navigation"
+    class="hidden md:flex flex-col w-20 hover:w-64 transition-all duration-300 ease-in-out bg-primary-container text-white border-r border-outline-variant/10 z-50 fixed inset-y-0 overflow-hidden group">
+    <div class="flex items-center h-20 px-6">
+      <div class="w-8 h-8 bg-secondary-container rounded-lg flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-primary-container"
+          style="font-variation-settings: &quot;FILL&quot; 1">school</span>
+      </div>
+      <span class="ml-4 font-h3 text-h3 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Student
+        Hub</span>
+    </div>
+    <nav class="flex-1 px-4 space-y-4 mt-8">
+      <a class="flex items-center p-3 rounded-xl bg-secondary-container text-primary-container transition-all group/item"
+        href="/">
+        <span class="material-symbols-outlined shrink-0" data-icon="dashboard"
+          style="font-variation-settings: &quot;FILL&quot; 1">dashboard</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Dashboard</span>
+      </a>
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all group/item"
+        href="/explore">
+        <span class="material-symbols-outlined shrink-0">explore</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Explore</span>
+      </a>
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all group/item"
+        href="/library">
+        <span class="material-symbols-outlined shrink-0" data-icon="library_books">library_books</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Library</span>
+      </a>
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all group/item"
+        href="/analytics">
+        <span class="material-symbols-outlined shrink-0" data-icon="insights">insights</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Performance</span>
+      </a>
+
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all group/item"
+        href="/assessment">
+        <span class="material-symbols-outlined shrink-0" data-icon="quiz">quiz</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Assessments</span>
+      </a>
+
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all group/item"
+        href="#">
+        <span class="material-symbols-outlined shrink-0" data-icon="forum">forum</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Forum</span>
+      </a>
+    </nav>
+    <div class="p-4 border-t border-white/10 mb-4">
+      <a class="flex items-center p-3 rounded-xl text-on-primary-container hover:bg-white/5 transition-all" href="#">
+        <span class="material-symbols-outlined shrink-0" data-icon="settings">settings</span>
+        <span
+          class="ml-4 font-body-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Settings</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Canvas -->
+  <main id="app" class="flex-1 md:ml-20 flex flex-col min-h-screen"></main>
+
+  <!-- Footer Shell -->
+  <footer class="mt-auto max-md:pb-16 md:ml-20 bg-surface-container-low border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-lg py-xl flex flex-col md:flex-row justify-between items-center gap-md">
+      <div class="flex flex-col items-center md:items-start gap-xs">
+        <span class="font-h3 text-h3 text-primary">Student Hub</span>
+        <p class="font-body-md text-body-md text-on-tertiary-container">
+          © 2024 Student Hub. Empowering scholarly innovation.
+        </p>
+      </div>
+      <div class="flex gap-lg">
+        <a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors" href="#">Privacy
+          Policy</a>
+        <a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors" href="#">Terms of
+          Service</a>
+        <a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors" href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="main-navigation"
+    class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-primary backdrop-blur-md border-t border-outline-variant/30 flex items-center justify-around px-4 z-[60] shadow-[0_-4px_10px_rgba(0,33,71,0.05)]">
+    <a class="flex flex-col items-center gap-1 text-text-muted" href="/">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="text-[10px] font-bold uppercase">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-secondary" href="/explore">
+      <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1">explore</span>
+      <span class="text-[10px] font-bold uppercase">Explore</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-text-muted" href="/profile">
+      <span class="material-symbols-outlined">auto_awesome</span>
+      <span class="text-[10px] font-bold uppercase">Roadmap</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-text-muted" href="#">
+      <span class="material-symbols-outlined">menu_book</span>
+      <span class="text-[10px] font-bold uppercase">Library</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-text-muted" href="#">
+      <span class="material-symbols-outlined">person</span>
+      <span class="text-[10px] font-bold uppercase">Profile</span>
+    </a>
+  </nav>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
