@@ -2,9 +2,11 @@ import { Card } from "@/src/components/ui/Card";
 
 export function BattleRoyaleStatus({
   aliveCount,
+  currentLives,
   eliminationNotices,
 }: {
   aliveCount: number;
+  currentLives: number;
   eliminationNotices: string[];
 }) {
   return (
@@ -15,7 +17,7 @@ export function BattleRoyaleStatus({
             Battle Royale
           </span>
           <h2 className="mt-1 font-h3 text-h3 text-white">
-            {aliveCount} alive
+            {currentLives} {currentLives === 1 ? "life" : "lives"}
           </h2>
         </div>
         <span className="material-symbols-outlined text-secondary-container">
@@ -24,6 +26,7 @@ export function BattleRoyaleStatus({
       </div>
 
       <div className="mt-5">
+        <p className="mb-4 text-sm font-semibold text-on-primary-container">{aliveCount} survivors remaining</p>
         <h3 className="text-sm font-bold uppercase text-on-primary-container">
           Elimination notices
         </h3>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { getArenaSubjects, getArenaTopics } from "@/src/lib/api/arena";
+import { getArenaAvailability, getArenaTopics, type ArenaAvailableSubject } from "@/src/lib/api/arena";
+import { cachedRequest } from "@/src/lib/client-cache";
 import type { ArenaDifficulty, ArenaMatchType, ArenaMode, ArenaTier } from "@/src/types/arena";
 import { DEFAULT_ARENA_CONFIG } from "../constants";
 import type { ArenaConfig, ArenaConfigPayload, ArenaSubject, ArenaTopic } from "../types";
@@ -38,7 +39,7 @@ function readStoredConfig(): ArenaConfig {
 
 export function useArenaConfig() {
   const [config, setConfigState] = useState<ArenaConfig>(DEFAULT_ARENA_CONFIG);
-  const [subjects, setSubjects] = useState<ArenaSubject[]>([]);
+  const [subjects, setSubjects] = useState<ArenaAvailableSubject[]>([]);
   const [topics, setTopics] = useState<ArenaTopic[]>([]);
   const [isConfigHydrated, setIsConfigHydrated] = useState(false);
   const [isLoadingOptions, setIsLoadingOptions] = useState(false);
@@ -89,7 +90,7 @@ export function useArenaConfig() {
 
     try {
       const [subjectsResponse, topicsResponse] = await Promise.all([
-        getArenaSubjects(),
+        cachedRequest("arena:availability", getArenaAvailability, 180_000),
         getArenaTopics(),
       ]);
       setSubjects(subjectsResponse.data.subjects);
@@ -119,8 +120,37 @@ export function useArenaConfig() {
     });
   }, [config.subjectId, topics]);
 
+  const availableTiers = useMemo(() => {
+    const selected = subjects.find((subject) => subject.id === config.subjectId);
+    return selected?.levels ?? [...new Set(subjects.flatMap((subject) => subject.levels))];
+  }, [config.subjectId, subjects]);
+
+  const filteredSubjects = useMemo(
+    () => subjects.filter((subject) => subject.levels.includes(config.arenaTier)),
+    [config.arenaTier, subjects],
+  );
+
+  const availableDifficulties = useMemo(() => {
+    if (config.subjectId) {
+      return subjects.find((subject) => subject.id === config.subjectId)?.difficultiesByLevel[config.arenaTier] ?? [];
+    }
+    return [...new Set(filteredSubjects.flatMap((subject) => subject.difficultiesByLevel[config.arenaTier] ?? []))];
+  }, [config.arenaTier, config.subjectId, filteredSubjects, subjects]);
+
+  useEffect(() => {
+    if (!isConfigHydrated || subjects.length === 0) return;
+    const selected = subjects.find((subject) => subject.id === config.subjectId);
+    if (selected && !selected.levels.includes(config.arenaTier)) {
+      setConfig({ subjectId: "", subjectName: "", topicIds: [] });
+      return;
+    }
+    if (config.subjectId && availableDifficulties.length > 0 && !availableDifficulties.includes(config.difficulty)) {
+      setConfig({ difficulty: availableDifficulties[0] });
+    }
+  }, [availableDifficulties, config.arenaTier, config.difficulty, config.subjectId, isConfigHydrated, setConfig, subjects]);
+
   const queuePayload = useMemo<ArenaConfigPayload | null>(() => {
-    if (!config.matchType || !config.mode || !config.subjectId) {
+    if (!config.matchType || !config.mode || !config.subjectId || !availableTiers.includes(config.arenaTier) || !availableDifficulties.includes(config.difficulty)) {
       return null;
     }
 
@@ -145,7 +175,7 @@ export function useArenaConfig() {
         topicIds: config.topicIds,
       },
     };
-  }, [config]);
+  }, [availableDifficulties, availableTiers, config]);
 
   return {
     availableTopics,
@@ -155,6 +185,9 @@ export function useArenaConfig() {
     isLoadingOptions,
     queuePayload,
     subjects,
+    filteredSubjects,
+    availableTiers,
+    availableDifficulties,
     chooseMatchType,
     chooseMode,
     chooseSubject,

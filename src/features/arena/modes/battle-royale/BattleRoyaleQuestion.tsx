@@ -11,15 +11,18 @@ export function BattleRoyaleQuestion({
   questionPayload,
   selectedOption,
   submittedOption,
+  timeRemaining,
 }: {
   canAnswer: boolean;
   onSelect: (answer: string) => void;
   questionPayload: BattleRoyaleQuestionPayload;
   selectedOption: string | null;
   submittedOption: string | null;
+  timeRemaining: number | null;
 }) {
   return (
     <Card className="border-secondary/25 bg-surface-primary/95">
+      {timeRemaining !== null ? <div className="mb-5"><div className={`flex items-center justify-between text-sm font-bold ${timeRemaining <= 5 ? "text-error" : "text-secondary"}`}><span>Time remaining</span><span>{submittedOption ? "Answer locked" : `${timeRemaining}s`}</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-container-high"><div className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${timeRemaining <= 5 ? "bg-error" : "bg-secondary"}`} style={{ width: `${Math.max(0, Math.min(100, (timeRemaining / (questionPayload.presetConfig?.secondsPerQuestion ?? 15)) * 100))}%` }} /></div></div> : null}
       <span className="font-label-sm text-label-sm text-secondary">
         Survival question {questionPayload.currentQuestionIndex + 1} of{" "}
         {questionPayload.totalQuestions}

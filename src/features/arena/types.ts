@@ -33,6 +33,9 @@ export interface ArenaLobbyUpdate {
   lobbyId?: string;
   playerCount?: number;
   maxPlayers?: number;
+  minPlayers?: number;
+  lobbyStartedAt?: number;
+  lobbyDurationMs?: number;
   matchType?: ArenaMatchType;
   mode?: ArenaMode;
   arenaTier?: ArenaTier;
