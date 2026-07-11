@@ -3,7 +3,7 @@ import type { ApiErrorBody, QueryParams } from "@/src/types/api";
 
  const REMOTE_API_URL = "https://nexus-learn-backend-dpl2.onrender.com/api/v1";
 const LOCAL_API_URL = "http://localhost:5000/api/v1";
-const API_URL = LOCAL_API_URL;
+const API_URL = REMOTE_API_URL;
 const AUTH_TOKEN_KEY = "nexus_auth_token";
 
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
