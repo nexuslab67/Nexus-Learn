@@ -19,6 +19,9 @@ export function BattleConfigForm() {
     isLoadingOptions,
     queuePayload,
     subjects,
+    filteredSubjects,
+    availableTiers,
+    availableDifficulties,
     setConfig,
   } = useArenaConfig();
   const [formError, setFormError] = useState<string | null>(null);
@@ -66,7 +69,7 @@ export function BattleConfigForm() {
             onChange={(event) =>
               setConfig({ arenaTier: event.target.value as typeof config.arenaTier })
             }
-            options={ARENA_TIERS.map((tier) => ({ label: tier, value: tier }))}
+            options={availableTiers.map((tier) => ({ label: tier, value: tier }))}
             value={config.arenaTier}
           />
           <Select
@@ -74,7 +77,7 @@ export function BattleConfigForm() {
             onChange={(event) =>
               setConfig({ difficulty: event.target.value as typeof config.difficulty })
             }
-            options={ARENA_DIFFICULTIES.map((difficulty) => ({
+            options={availableDifficulties.map((difficulty) => ({
               label: difficulty,
               value: difficulty,
             }))}
@@ -83,7 +86,7 @@ export function BattleConfigForm() {
           <Select
             label="Subject"
             onChange={(event) => chooseSubject(event.target.value)}
-            options={subjects.map((subject) => ({
+            options={filteredSubjects.map((subject) => ({
               label: subject.name,
               value: subject.id,
             }))}
@@ -123,7 +126,7 @@ export function BattleConfigForm() {
           <Link href="/arena/modes">
             <Button variant="ghost">Back</Button>
           </Link>
-          <Button type="submit">Join queue</Button>
+          <Button disabled={!queuePayload} type="submit">Join queue</Button>
         </div>
       </form>
     </section>

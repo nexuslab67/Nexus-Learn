@@ -18,7 +18,7 @@ export function EmptyState({
       className={`rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-6 text-center text-on-surface ${className}`}
     >
       <h2 className="font-h3 text-h3 text-on-surface">{title}</h2>
-      <p className="mx-auto mt-2 max-w-md text-body-md text-on-surface-variant">
+      <p className="mx-auto mt-2 text-body-md text-on-surface-variant">
         {message}
       </p>
       {action ? <div className="mt-4">{action}</div> : null}

@@ -19,6 +19,8 @@ import {
 } from "../shared/gameplay-utils";
 import { useArenaResultNavigation } from "../shared/useArenaResultNavigation";
 import { useStoredArenaMatch } from "../shared/useStoredArenaMatch";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
+import type { ArenaFeedback } from "../shared/ArenaFeedbackOverlay";
 
 export interface BattleRoyaleQuestionPayload {
   roomId: string;
@@ -70,6 +72,7 @@ function sortPlayers(players: ArenaLeaderboardEntry[]) {
 }
 
 export function useBattleRoyaleGame() {
+  const { user } = useAuth();
   const match = useStoredArenaMatch("BATTLE_ROYALE");
   const navigateToResults = useArenaResultNavigation();
   const { connect, connectionError, isConnected, socket } = useSocket();
@@ -79,11 +82,16 @@ export function useBattleRoyaleGame() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [submittedOption, setSubmittedOption] = useState<string | null>(null);
   const [questionStartedAt, setQuestionStartedAt] = useState<number | null>(null);
+  const [timeRemaining, setTimeRemaining] = useState<number | null>(null);
   const [statusMessage, setStatusMessage] = useState(
     "Waiting for Battle Royale start...",
   );
   const [eliminationNotices, setEliminationNotices] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<ArenaFeedback | null>(null);
+  const streakRef = useRef(0);
+  const feedbackTimerRef = useRef<number | null>(null);
+  const previousAliveCountRef = useRef<number | null>(null);
   const questionHistoryRef = useRef<ArenaQuestionHistory>(new Map());
 
   useEffect(() => {
@@ -107,17 +115,38 @@ export function useBattleRoyaleGame() {
       setSelectedOption(null);
       setSubmittedOption(null);
       setQuestionStartedAt(Date.now());
+      setTimeRemaining(payload.presetConfig?.secondsPerQuestion ?? 15);
       setStatusMessage("Answer to stay alive.");
       setError(null);
     };
 
     const handlePlayerProgress = (payload: PlayerProgressPayload) => {
-      setPlayers((currentPlayers) =>
-        applyPlayerProgress(currentPlayers, payload, {
+      setPlayers((currentPlayers) => {
+        const previous = currentPlayers.find((player) => player.userId === payload.userId);
+        const nextPlayers = applyPlayerProgress(currentPlayers, payload, {
           defaultStatus: "ALIVE",
-        }),
-      );
+        });
+        const next = nextPlayers.find((player) => player.userId === payload.userId);
+        if (payload.userId === user?.id && Number(next?.lives ?? 0) < Number(previous?.lives ?? next?.lives ?? 0)) showFeedback("-1 LIFE", "danger");
+        return nextPlayers;
+      });
       setStatusMessage("Survival board updated.");
+    };
+
+    const showFeedback = (message: string, tone: ArenaFeedback["tone"]) => {
+      if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+      setFeedback({ id: Date.now(), message, tone });
+      feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), 700);
+    };
+
+    const handlePlayerAnswered = (payload: { userId?: string; isCorrect?: boolean }) => {
+      if (payload.userId !== user?.id) return;
+      streakRef.current = payload.isCorrect ? streakRef.current + 1 : 0;
+      if (streakRef.current === 3) showFeedback("3 IN A ROW", "positive");
+    };
+
+    const handlePlayerNoAnswer = (payload: { userId?: string }) => {
+      if (payload.userId === user?.id) streakRef.current = 0;
     };
 
     const handlePlayerEliminated = (payload: PlayerEliminatedPayload) => {
@@ -157,12 +186,18 @@ export function useBattleRoyaleGame() {
     return registerSocketListeners(socket, {
       "pvp:nextQuestion": handleNextQuestion,
       "pvp:playerProgress": handlePlayerProgress,
+      "pvp:playerAnswered": handlePlayerAnswered,
+      "pvp:playerNoAnswer": handlePlayerNoAnswer,
       "pvp:playerEliminated": handlePlayerEliminated,
       "pvp:matchOver": handleMatchOver,
       "pvp:playerLeft": handlePlayerLeft,
       "pvp:error": handleError,
     });
-  }, [navigateToResults, socket]);
+  }, [navigateToResults, socket, user?.id]);
+
+  useEffect(() => () => {
+    if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+  }, []);
 
   const canAnswer = canSubmitAnswer({
     currentQuestionId: currentQuestion?.question.id,
@@ -170,6 +205,12 @@ export function useBattleRoyaleGame() {
     socket,
     submittedOption,
   });
+
+  useEffect(() => {
+    if (!currentQuestion || submittedOption || timeRemaining === null || timeRemaining <= 0) return;
+    const timer = window.setTimeout(() => setTimeRemaining((value) => value === null ? null : Math.max(0, value - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [currentQuestion, submittedOption, timeRemaining]);
 
   const submitAnswer = useCallback(
     (answer: string) => {
@@ -217,6 +258,17 @@ export function useBattleRoyaleGame() {
   const aliveCount = effectivePlayers.filter(
     (player) => player.status !== "ELIMINATED",
   ).length;
+  const currentLives = effectivePlayers.find((player) => player.userId === user?.id)?.lives ?? 3;
+
+  useEffect(() => {
+    const previous = previousAliveCountRef.current;
+    if (previous !== null && previous > 3 && aliveCount === 3) {
+      setFeedback({ id: Date.now(), message: "3 SURVIVORS LEFT", tone: "warning" });
+      if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+      feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), 700);
+    }
+    previousAliveCountRef.current = aliveCount;
+  }, [aliveCount]);
 
   return {
     aliveCount,
@@ -224,14 +276,17 @@ export function useBattleRoyaleGame() {
     connectionError,
     currentQuestion,
     currentSocketId: socket?.id ?? null,
+    currentLives,
     eliminationNotices,
     error,
+    feedback,
     isConnected,
     match,
     players: effectivePlayers,
     selectedOption,
     statusMessage,
     submittedOption,
+    timeRemaining,
     submitAnswer,
   };
 }
