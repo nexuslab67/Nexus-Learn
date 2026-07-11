@@ -1,4 +1,4 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
 
 type SubjectPageProps = {
   params: Promise<{
@@ -7,13 +7,6 @@ type SubjectPageProps = {
 };
 
 export default async function BattleHubPage({ params }: SubjectPageProps) {
-  const resolvedParams = await params;
-
-  return (
-    <PlaceholderPage
-      title="Battle Hub"
-      legacyRoute="/battle/:subjectId"
-      params={resolvedParams}
-    />
-  );
+  await params;
+  redirect("/arena");
 }

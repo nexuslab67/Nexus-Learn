@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
+import { SocketProvider } from "@/src/lib/socket/SocketProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className="light" lang="en">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -23,8 +24,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
         />
       </head>
-      <body className="overflow-x-hidden bg-surface-subtle font-body-md text-text-main selection:bg-secondary-container selection:text-on-secondary-container">
-        <AppShell>{children}</AppShell>
+      <body className="overflow-x-hidden bg-background font-body-md text-text-main selection:bg-secondary-container selection:text-on-secondary-container">
+        <SocketProvider>
+          <AppShell>{children}</AppShell>
+        </SocketProvider>
       </body>
     </html>
   );

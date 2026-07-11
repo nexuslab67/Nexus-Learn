@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { AnalyticsPage as AnalyticsFeaturePage } from "@/src/features/analytics/components/AnalyticsPage";
 
 export default function AnalyticsPage() {
-  return <PlaceholderPage title="Performance Analytics" legacyRoute="/analytics" />;
+  return <AnalyticsFeaturePage />;
 }

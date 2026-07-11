@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { ExplorePage as ExploreFeaturePage } from "@/src/features/explore/components/ExplorePage";
 
 export default function ExplorePage() {
-  return <PlaceholderPage title="Explore" legacyRoute="/explore" />;
+  return <ExploreFeaturePage />;
 }

@@ -1,4 +1,8 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
+import {
+  migratedModeGameRoutes,
+  UnsupportedBattleModeNotice,
+} from "../../../BattleCompatibilityNotice";
 
 type GamePageProps = {
   params: Promise<{
@@ -9,13 +13,17 @@ type GamePageProps = {
 
 export default async function BattleGamePage({ params }: GamePageProps) {
   const resolvedParams = await params;
+  const { mode, subjectId } = resolvedParams;
+  const migratedGameRoute = migratedModeGameRoutes[mode];
+
+  if (migratedGameRoute) {
+    redirect(migratedGameRoute);
+  }
 
   return (
-    <PlaceholderPage
-      title="Battle Game"
-      legacyRoute="/battle/:subjectId/:mode/game"
-      params={resolvedParams}
-      description="Placeholder only. Active battle and socket gameplay logic has not been touched."
+    <UnsupportedBattleModeNotice
+      legacyRoute={`/battle/${subjectId}/${mode}/game`}
+      mode={mode}
     />
   );
 }

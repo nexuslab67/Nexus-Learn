@@ -1,10 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
 
 export default function BattleSubjectSelectAliasPage() {
-  return (
-    <PlaceholderPage
-      title="Battle Subject Select"
-      legacyRoute="/battle/subject-select"
-    />
-  );
+  redirect("/arena");
 }

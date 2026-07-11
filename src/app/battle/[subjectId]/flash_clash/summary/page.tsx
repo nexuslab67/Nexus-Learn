@@ -1,4 +1,4 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
 
 type SummaryPageProps = {
   params: Promise<{
@@ -7,13 +7,6 @@ type SummaryPageProps = {
 };
 
 export default async function FlashClashSummaryPage({ params }: SummaryPageProps) {
-  const resolvedParams = await params;
-
-  return (
-    <PlaceholderPage
-      title="Flash Clash Summary"
-      legacyRoute="/battle/:subjectId/flash_clash/summary"
-      params={resolvedParams}
-    />
-  );
+  await params;
+  redirect("/arena/results");
 }

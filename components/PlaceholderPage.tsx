@@ -15,7 +15,7 @@ export function PlaceholderPage({
 
   return (
     <section className="flex min-h-[70vh] items-center justify-center px-lg py-xl">
-      <div className="w-full max-w-3xl rounded-lg border border-outline-variant/40 bg-surface-container-lowest p-xl shadow-sm">
+      <div className="w-full max-w-3xl rounded-lg border border-secondary/20 bg-surface-container-lowest/85 p-xl shadow-[0_22px_55px_rgba(0,0,0,0.28)]">
         <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
           Next.js migration placeholder
         </span>
@@ -23,7 +23,7 @@ export function PlaceholderPage({
         <p className="mt-md font-body-lg text-body-lg text-on-surface-variant">
           {description}
         </p>
-        <div className="mt-lg rounded-lg bg-surface-container-low p-md">
+        <div className="mt-lg rounded-lg border border-outline-variant/50 bg-surface-container-low p-md">
           <p className="font-label-sm text-label-sm text-on-surface-variant">
             Legacy route
           </p>
@@ -32,7 +32,7 @@ export function PlaceholderPage({
           </code>
         </div>
         {paramEntries.length > 0 ? (
-          <div className="mt-md rounded-lg bg-surface-container-low p-md">
+          <div className="mt-md rounded-lg border border-outline-variant/50 bg-surface-container-low p-md">
             <p className="font-label-sm text-label-sm text-on-surface-variant">
               Route params
             </p>

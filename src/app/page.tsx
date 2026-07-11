@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { DashboardHome } from "@/src/features/dashboard/components/DashboardHome";
 
 export default function DashboardPage() {
-  return <PlaceholderPage title="Dashboard" legacyRoute="/" />;
+  return <DashboardHome />;
 }

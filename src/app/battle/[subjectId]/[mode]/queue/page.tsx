@@ -1,4 +1,8 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
+import {
+  migratedModes,
+  UnsupportedBattleModeNotice,
+} from "../../../BattleCompatibilityNotice";
 
 type QueuePageProps = {
   params: Promise<{
@@ -9,13 +13,16 @@ type QueuePageProps = {
 
 export default async function MatchmakingQueuePage({ params }: QueuePageProps) {
   const resolvedParams = await params;
+  const { mode, subjectId } = resolvedParams;
+
+  if (migratedModes.has(mode)) {
+    redirect("/arena/queue");
+  }
 
   return (
-    <PlaceholderPage
-      title="Matchmaking Queue"
-      legacyRoute="/battle/:subjectId/:mode/queue"
-      params={resolvedParams}
-      description="Placeholder only. Battle matchmaking socket behavior remains in the existing Vite app for now."
+    <UnsupportedBattleModeNotice
+      legacyRoute={`/battle/${subjectId}/${mode}/queue`}
+      mode={mode}
     />
   );
 }

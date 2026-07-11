@@ -1,4 +1,8 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
+import {
+  migratedModes,
+  UnsupportedBattleModeNotice,
+} from "../../BattleCompatibilityNotice";
 
 type PresetPageProps = {
   params: Promise<{
@@ -9,12 +13,16 @@ type PresetPageProps = {
 
 export default async function BattlePresetPage({ params }: PresetPageProps) {
   const resolvedParams = await params;
+  const { mode, subjectId } = resolvedParams;
+
+  if (migratedModes.has(mode)) {
+    redirect("/arena/modes");
+  }
 
   return (
-    <PlaceholderPage
-      title="Battle Preset Select"
-      legacyRoute="/battle/:subjectId/:mode"
-      params={resolvedParams}
+    <UnsupportedBattleModeNotice
+      legacyRoute={`/battle/${subjectId}/${mode}`}
+      mode={mode}
     />
   );
 }

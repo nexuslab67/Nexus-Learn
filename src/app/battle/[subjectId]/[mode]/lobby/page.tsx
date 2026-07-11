@@ -1,4 +1,8 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { redirect } from "next/navigation";
+import {
+  migratedModes,
+  UnsupportedBattleModeNotice,
+} from "../../../BattleCompatibilityNotice";
 
 type LobbyPageProps = {
   params: Promise<{
@@ -9,13 +13,16 @@ type LobbyPageProps = {
 
 export default async function MatchmakingLobbyPage({ params }: LobbyPageProps) {
   const resolvedParams = await params;
+  const { mode, subjectId } = resolvedParams;
+
+  if (migratedModes.has(mode)) {
+    redirect("/arena/lobby");
+  }
 
   return (
-    <PlaceholderPage
-      title="Matchmaking Lobby"
-      legacyRoute="/battle/:subjectId/:mode/lobby"
-      params={resolvedParams}
-      description="Placeholder only. Lobby socket behavior remains in the existing Vite app for now."
+    <UnsupportedBattleModeNotice
+      legacyRoute={`/battle/${subjectId}/${mode}/lobby`}
+      mode={mode}
     />
   );
 }

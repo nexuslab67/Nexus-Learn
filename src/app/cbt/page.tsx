@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { CbtStart } from "@/src/features/cbt/components/CbtStart";
 
 export default function CbtPage() {
-  return <PlaceholderPage title="CBT" legacyRoute="/cbt" />;
+  return <CbtStart />;
 }

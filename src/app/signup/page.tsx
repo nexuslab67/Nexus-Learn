@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { SignupForm } from "@/src/features/auth/components/SignupForm";
 
 export default function SignupPage() {
-  return <PlaceholderPage title="Signup" legacyRoute="/signup" />;
+  return <SignupForm />;
 }
