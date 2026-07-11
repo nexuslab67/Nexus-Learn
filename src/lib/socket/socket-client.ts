@@ -3,9 +3,9 @@
 import { io, type Socket } from "socket.io-client";
 import { AUTH_TOKEN_KEY } from "@/src/lib/api/client";
 
-const REMOTE_SOCKET_URL = "https://nexus-learn-backend-dpl2.onrender.com"
-const LOCAL_SOCKET_URL = "http://localhost:5000";
-const SOCKET_URL = LOCAL_SOCKET_URL;
+const DEFAULT_LOCAL_SOCKET_URL = "http://localhost:5000";
+const DEFAULT_REMOTE_SOCKET_URL =
+  "https://nexus-learn-backend-dpl2.onrender.com";
 
 export type NexusSocket = Socket;
 
@@ -21,10 +21,10 @@ export function getSocketUrl() {
   }
 
   if (process.env.NODE_ENV === "development") {
-    return SOCKET_URL;
+    return DEFAULT_LOCAL_SOCKET_URL;
   }
 
-  throw new Error("NEXT_PUBLIC_SOCKET_URL is not configured.");
+  return DEFAULT_REMOTE_SOCKET_URL;
 }
 
 export function getSocketAuthToken() {

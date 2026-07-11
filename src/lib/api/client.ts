@@ -1,9 +1,7 @@
 import type { ApiErrorBody, QueryParams } from "@/src/types/api";
-
-
- const REMOTE_API_URL = "https://nexus-learn-backend-dpl2.onrender.com/api/v1";
-const LOCAL_API_URL = "http://localhost:5000/api/v1";
-const API_URL = REMOTE_API_URL;
+const DEFAULT_LOCAL_API_URL = "http://localhost:5000/api/v1";
+const DEFAULT_REMOTE_API_URL =
+  "https://nexus-learn-backend-dpl2.onrender.com/api/v1";
 const AUTH_TOKEN_KEY = "nexus_auth_token";
 
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -27,10 +25,10 @@ function getBaseApiUrl() {
   }
 
   if (process.env.NODE_ENV === "development") {
-    return API_URL;
+    return DEFAULT_LOCAL_API_URL;
   }
 
-  throw new Error("NEXT_PUBLIC_API_URL is not configured.");
+  return DEFAULT_REMOTE_API_URL;
 }
 
 function getAuthToken() {

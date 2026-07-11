@@ -70,13 +70,19 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const nextSocket = createSocketClient();
-    socketRef.current = nextSocket;
-    authTokenRef.current = getSocketAuthToken();
-    setSocket(nextSocket);
-
-    const detachListeners = attachSocketListeners(nextSocket);
-    detachListenersRef.current = detachListeners;
+    try {
+      const nextSocket = createSocketClient();
+      socketRef.current = nextSocket;
+      authTokenRef.current = getSocketAuthToken();
+      setSocket(nextSocket);
+      detachListenersRef.current = attachSocketListeners(nextSocket);
+    } catch (error) {
+      setConnectionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to initialize Arena connection.",
+      );
+    }
 
     return () => {
       detachListenersRef.current();
@@ -89,29 +95,36 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   }, [attachSocketListeners]);
 
   const connect = useCallback(() => {
-    const latestToken = getSocketAuthToken();
-    const currentSocket = socketRef.current;
+    try {
+      const latestToken = getSocketAuthToken();
+      const currentSocket = socketRef.current;
 
-    if (currentSocket && authTokenRef.current === latestToken) {
-      currentSocket.connect();
-      return;
+      if (currentSocket && authTokenRef.current === latestToken) {
+        currentSocket.connect();
+        return;
+      }
+
+      detachListenersRef.current();
+      detachListenersRef.current = () => {};
+      currentSocket?.disconnect();
+
+      const nextSocket = createSocketClient();
+      socketRef.current = nextSocket;
+      authTokenRef.current = latestToken;
+      setSocket(nextSocket);
+
+      if (!nextSocket) return;
+
+      detachListenersRef.current = attachSocketListeners(nextSocket);
+      nextSocket.connect();
+    } catch (error) {
+      setIsConnected(false);
+      setConnectionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to initialize Arena connection.",
+      );
     }
-
-    detachListenersRef.current();
-    detachListenersRef.current = () => {};
-    currentSocket?.disconnect();
-
-    const nextSocket = createSocketClient();
-    socketRef.current = nextSocket;
-    authTokenRef.current = latestToken;
-    setSocket(nextSocket);
-
-    if (!nextSocket) {
-      return;
-    }
-
-    detachListenersRef.current = attachSocketListeners(nextSocket);
-    nextSocket.connect();
   }, [attachSocketListeners]);
 
   const disconnect = useCallback(() => {
