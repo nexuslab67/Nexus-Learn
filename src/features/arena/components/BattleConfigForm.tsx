@@ -7,7 +7,6 @@ import { Button } from "@/src/components/ui/Button";
 import { ErrorState } from "@/src/components/ui/ErrorState";
 import { LoadingState } from "@/src/components/ui/LoadingState";
 import { Select } from "@/src/components/ui/Select";
-import { ARENA_DIFFICULTIES, ARENA_TIERS } from "../constants";
 import { useArenaConfig } from "../hooks/useArenaConfig";
 
 export function BattleConfigForm() {
@@ -94,17 +93,19 @@ export function BattleConfigForm() {
             required
             value={config.subjectId}
           />
-          <Select
-            label="Question count"
-            onChange={(event) =>
-              setConfig({ totalQuestions: Number(event.target.value) })
-            }
-            options={[5, 10, 15, 20].map((count) => ({
-              label: `${count} questions`,
-              value: String(count),
-            }))}
-            value={String(config.totalQuestions)}
-          />
+          {config.mode !== "BATTLE_ROYALE" ? (
+            <Select
+              label="Question count"
+              onChange={(event) =>
+                setConfig({ totalQuestions: Number(event.target.value) })
+              }
+              options={[5, 10, 15, 20].map((count) => ({
+                label: `${count} questions`,
+                value: String(count),
+              }))}
+              value={String(config.totalQuestions)}
+            />
+          ) : null}
           <Select
             label="Seconds per question"
             onChange={(event) =>

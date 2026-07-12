@@ -432,7 +432,7 @@ export function ArenaResults() {
         </div>
       </header>
 
-      {result ? (
+      {result && storedMatch?.mode !== "BATTLE_ROYALE" ? (
         <Card className="border-secondary/25 bg-surface-container-lowest/85">
           <h2 className="font-h3 text-h3 text-primary">Match totals</h2>
           <div className="mt-3 grid gap-2 text-sm text-on-surface-variant sm:grid-cols-3">
@@ -440,6 +440,15 @@ export function ArenaResults() {
             <span>Playable: {result.playableQuestions ?? result.fetchedQuestions ?? "—"}</span>
             <span>Attempts: {result.questionsAttempted ?? "—"}</span>
           </div>
+        </Card>
+      ) : null}
+
+      {result && storedMatch?.mode === "BATTLE_ROYALE" ? (
+        <Card className="border-secondary/25 bg-surface-container-lowest/85">
+          <h2 className="font-h3 text-h3 text-primary">Survival totals</h2>
+          <p className="mt-3 text-sm text-on-surface-variant">
+            Questions attempted: {result.questionsAttempted ?? "—"}
+          </p>
         </Card>
       ) : null}
 
