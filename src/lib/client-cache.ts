@@ -16,3 +16,7 @@ export async function cachedRequest<T>(key: string, loader: () => Promise<T>, tt
 export function invalidateClientCache(prefix: string) {
   for (const key of cache.keys()) if (key.startsWith(prefix)) cache.delete(key);
 }
+
+export function resetClientCache() {
+  cache.clear();
+}

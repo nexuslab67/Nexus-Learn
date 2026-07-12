@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { hasStoredAuthSession } from "@/src/lib/api/auth";
 import { BackToDashboard } from "@/src/components/BackToDashboard";
+import { useLogout } from "@/src/features/auth/hooks/useLogout";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: "dashboard" },
@@ -16,7 +17,7 @@ const navItems = [
   { href: "/profile", label: "Profile", icon: "person" },
 ];
 
-const hiddenShellPrefixes = ["/battle", "/arena", "/cbt", "/login", "/signup"];
+const hiddenShellPrefixes = ["/battle", "/arena", "/cbt", "/login", "/signup", "/waitlist"];
 
 function isActivePath(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -25,7 +26,8 @@ function isActivePath(pathname: string, href: string) {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const isPublic = pathname === "/login" || pathname === "/signup";
+  const isAuthRoute = pathname === "/login" || pathname === "/signup";
+  const isPublic = isAuthRoute || pathname === "/waitlist";
   const [authChecked, setAuthChecked] = useState(false);
   const hideNavigation = hiddenShellPrefixes.some((prefix) =>
     pathname.startsWith(prefix),
@@ -37,9 +39,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       router.replace(`/login?next=${encodeURIComponent(pathname)}`);
       return;
     }
-    if (authenticated && isPublic) router.replace("/");
+    if (authenticated && isAuthRoute) router.replace("/");
     else setAuthChecked(true);
-  }, [isPublic, pathname, router]);
+  }, [isAuthRoute, isPublic, pathname, router]);
 
   if (!authChecked) return <main className="min-h-screen bg-background" aria-label="Checking session" />;
 
@@ -70,6 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 }
 
 function SidebarNavigation({ pathname }: { pathname: string }) {
+  const logout = useLogout();
   const [expanded, setExpanded] = useState(true);
   useEffect(() => setExpanded(window.localStorage.getItem("nexus_sidebar_expanded") !== "false"), []);
   function updateExpanded(value: boolean) { setExpanded(value); window.localStorage.setItem("nexus_sidebar_expanded", String(value)); }
@@ -140,6 +143,18 @@ function SidebarNavigation({ pathname }: { pathname: string }) {
             Settings
           </span>
         </Link>
+        <button
+          aria-label="Log out"
+          className="mt-1 flex w-full items-center rounded-xl p-3 text-text-muted transition-all hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+          onClick={logout}
+          title="Log out"
+          type="button"
+        >
+          <span aria-hidden="true" className="material-symbols-outlined shrink-0">logout</span>
+          <span className={`ml-4 whitespace-nowrap font-body-md transition-opacity ${expanded ? "opacity-100" : "opacity-0"}`}>
+            Log out
+          </span>
+        </button>
       </div>
     </aside>
   );

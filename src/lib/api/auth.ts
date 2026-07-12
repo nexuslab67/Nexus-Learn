@@ -76,6 +76,18 @@ export function clearAuthSession() {
   window.localStorage.removeItem(USER_PROFILE_KEY);
 }
 
+export function clearAuthenticatedBrowserSession() {
+  clearAuthSession();
+  if (!isBrowser()) return;
+
+  const sessionKeys = Object.keys(window.sessionStorage);
+  sessionKeys.forEach((key) => {
+    if (key.startsWith("nexus_arena_") || key.startsWith("nexus_cbt_")) {
+      window.sessionStorage.removeItem(key);
+    }
+  });
+}
+
 export async function login(input: LoginInput) {
   const response = await apiClient.post<AuthResponse>("/auth/login", {
     identifier: getIdentifier(input),

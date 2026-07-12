@@ -15,6 +15,9 @@ export function SignupForm() {
   const [name, setName] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -33,6 +36,11 @@ export function SignupForm() {
       return;
     }
 
+    if (password !== confirmPassword) {
+      setFormError("Passwords do not match.");
+      return;
+    }
+
     try {
       if (mode === "email") {
         await signup({ name: trimmedName, email: trimmedIdentifier, password });
@@ -46,7 +54,7 @@ export function SignupForm() {
     }
   }
 
-  const visibleError = formError ?? error;
+  const visibleError = formError === "Passwords do not match." ? error : formError ?? error;
 
   return (
     <section className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-on-surface">
@@ -115,11 +123,34 @@ export function SignupForm() {
             label="Password"
             minLength={8}
             name="password"
-            onChange={(event) => setPassword(event.target.value)}
+            endAdornment={
+              <button aria-label={showPassword ? "Hide password" : "Show password"} className="rounded p-1 text-text-muted hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary" onClick={() => setShowPassword((visible) => !visible)} type="button">
+                <span aria-hidden="true" className="material-symbols-outlined text-xl">{showPassword ? "visibility_off" : "visibility"}</span>
+              </button>
+            }
+            onChange={(event) => { setPassword(event.target.value); setFormError(null); }}
             placeholder="Create a password"
             required
-            type="password"
+            type={showPassword ? "text" : "password"}
             value={password}
+          />
+          <Input
+            autoComplete="new-password"
+            className="border-outline-variant bg-surface-container-low text-on-surface placeholder:text-text-subtle"
+            endAdornment={
+              <button aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"} className="rounded p-1 text-text-muted hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary" onClick={() => setShowConfirmPassword((visible) => !visible)} type="button">
+                <span aria-hidden="true" className="material-symbols-outlined text-xl">{showConfirmPassword ? "visibility_off" : "visibility"}</span>
+              </button>
+            }
+            error={formError === "Passwords do not match." ? formError : undefined}
+            label="Confirm Password"
+            minLength={8}
+            name="confirmPassword"
+            onChange={(event) => { setConfirmPassword(event.target.value); setFormError(null); }}
+            placeholder="Confirm your password"
+            required
+            type={showConfirmPassword ? "text" : "password"}
+            value={confirmPassword}
           />
           <Button className="w-full" isLoading={isSubmitting} type="submit">
             {isSubmitting ? "Creating account" : "Create account"}
@@ -131,6 +162,9 @@ export function SignupForm() {
           <Link className="font-bold text-secondary-container" href="/login">
             Sign in
           </Link>
+          <span className="mt-3 block text-text-muted">
+            Not ready to create an account? <Link className="font-semibold text-secondary-container" href="/waitlist">Join our waitlist</Link>
+          </span>
         </footer>
       </div>
     </section>
