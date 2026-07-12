@@ -21,7 +21,7 @@ export function QueueScreen() {
   const router = useRouter();
   const hasJoinedRef = useRef(false);
   const [now, setNow] = useState(Date.now());
-  const { availableTopics, config, isConfigHydrated, queuePayload } = useArenaConfig();
+  const { areOptionsReady, availableTopics, config, isConfigHydrated, queuePayload } = useArenaConfig();
   const {
     cancelQueue,
     connectionError,
@@ -55,7 +55,7 @@ export function QueueScreen() {
     router.push("/arena/config");
   }
 
-  if (!isConfigHydrated) {
+  if (!isConfigHydrated || !areOptionsReady) {
     return <Card className="m-8 border-secondary/30 bg-primary-container text-white">Restoring Arena configuration...</Card>;
   }
 

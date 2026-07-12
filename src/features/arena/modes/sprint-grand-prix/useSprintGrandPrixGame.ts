@@ -63,6 +63,7 @@ export function useSprintGrandPrixGame() {
   const { connect, connectionError, isConnected, socket } = useSocket();
   const [currentQuestion, setCurrentQuestion] =
     useState<SprintGrandPrixQuestionPayload | null>(null);
+  const [startPhase, setStartPhase] = useState<"WAITING" | "STARTING" | "PLAYING">("WAITING");
   const [players, setPlayers] = useState<ArenaLeaderboardEntry[]>([]);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [submittedOption, setSubmittedOption] = useState<string | null>(null);
@@ -86,6 +87,7 @@ export function useSprintGrandPrixGame() {
     }
 
     const handleNextQuestion = (payload: SprintGrandPrixQuestionPayload) => {
+      setStartPhase("PLAYING");
       rememberArenaQuestion(questionHistoryRef.current, payload.question);
       setCurrentQuestion(payload);
       setPlayers((currentPlayers) => {
@@ -144,7 +146,10 @@ export function useSprintGrandPrixGame() {
       setError(getSocketMessage(payload, "Sprint Grand Prix socket error."));
     };
 
-    return registerSocketListeners(socket, {
+    const handleStartCountdown = () => setStartPhase("STARTING");
+
+    const detach = registerSocketListeners(socket, {
+      "pvp:startCountdown": handleStartCountdown,
       "pvp:nextQuestion": handleNextQuestion,
       "pvp:playerProgress": handlePlayerProgress,
       "pvp:raceComplete": handleRaceComplete,
@@ -152,7 +157,9 @@ export function useSprintGrandPrixGame() {
       "pvp:playerLeft": handlePlayerLeft,
       "pvp:error": handleError,
     });
-  }, [navigateToResults, socket]);
+    if (match?.roomId) socket.emit("pvp:playerReady", { roomId: match.roomId });
+    return detach;
+  }, [match?.roomId, navigateToResults, socket]);
 
   const canAnswer = canSubmitAnswer({
     currentQuestionId: currentQuestion?.question.id,
@@ -233,6 +240,7 @@ export function useSprintGrandPrixGame() {
     raceCompleteMessage,
     selectedOption,
     statusMessage,
+    startPhase,
     submittedOption,
     totalQuestions,
     submitAnswer,

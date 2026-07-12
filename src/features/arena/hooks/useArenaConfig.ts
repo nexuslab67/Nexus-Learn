@@ -43,6 +43,7 @@ export function useArenaConfig() {
   const [topics, setTopics] = useState<ArenaTopic[]>([]);
   const [isConfigHydrated, setIsConfigHydrated] = useState(false);
   const [isLoadingOptions, setIsLoadingOptions] = useState(false);
+  const [areOptionsReady, setAreOptionsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -99,6 +100,7 @@ export function useArenaConfig() {
       setError(getErrorMessage(caughtError));
     } finally {
       setIsLoadingOptions(false);
+      setAreOptionsReady(true);
     }
   }, []);
 
@@ -182,6 +184,7 @@ export function useArenaConfig() {
     config,
     error,
     isConfigHydrated,
+    areOptionsReady,
     isLoadingOptions,
     queuePayload,
     subjects,

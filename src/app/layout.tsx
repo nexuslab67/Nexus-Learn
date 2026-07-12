@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
+        <link rel="shortcut icon" href="/src/app/favicon.ico" type="image/x-icon" />
       </head>
       <body className="overflow-x-hidden bg-background font-body-md text-text-main selection:bg-secondary-container selection:text-on-secondary-container">
         <SocketProvider>
