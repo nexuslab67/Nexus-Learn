@@ -5,6 +5,7 @@ import { Button } from "@/src/components/ui/Button";
 import { Card } from "@/src/components/ui/Card";
 import { LoadingState } from "@/src/components/ui/LoadingState";
 import { useAuth } from "@/src/features/auth/hooks/useAuth";
+import { useLogout } from "@/src/features/auth/hooks/useLogout";
 
 function getInitials(name?: string) {
   if (!name?.trim()) {
@@ -44,6 +45,7 @@ function FieldRow({ label, value }: { label: string; value?: string | null }) {
 }
 
 export default function ProfilePage() {
+  const logout = useLogout();
   const { isInitializing, user } = useAuth();
   const xp = user?.xp ?? 0;
   const elo = user?.elo ?? 1000;
@@ -123,6 +125,16 @@ export default function ProfilePage() {
               <FieldRow label="Phone" value={user.phone} />
               <FieldRow label="User ID" value={user.id} />
             </div>
+          </Card>
+          <Card className="border-error/30">
+            <h2 className="font-h3 text-h3 text-primary">Account session</h2>
+            <p className="mt-2 text-body-md text-on-surface-variant">
+              Sign out of Nexus Learn on this device.
+            </p>
+            <Button className="mt-4" onClick={logout} variant="danger">
+              <span aria-hidden="true" className="material-symbols-outlined">logout</span>
+              Log out
+            </Button>
           </Card>
         </>
       ) : (

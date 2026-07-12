@@ -15,6 +15,7 @@ export function LoginForm() {
   const [mode, setMode] = useState<AuthIdentifierMode>("email");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,11 +90,16 @@ export function LoginForm() {
             autoComplete="current-password"
             className="border-outline-variant bg-surface-container-low text-on-surface placeholder:text-text-subtle"
             label="Password"
+            endAdornment={
+              <button aria-label={showPassword ? "Hide password" : "Show password"} className="rounded p-1 text-text-muted hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary" onClick={() => setShowPassword((visible) => !visible)} type="button">
+                <span aria-hidden="true" className="material-symbols-outlined text-xl">{showPassword ? "visibility_off" : "visibility"}</span>
+              </button>
+            }
             name="password"
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Enter your password"
             required
-            type="password"
+            type={showPassword ? "text" : "password"}
             value={password}
           />
           <Button className="w-full" isLoading={isSubmitting} type="submit">
@@ -106,6 +112,9 @@ export function LoginForm() {
           <Link className="font-bold text-secondary-container" href="/signup">
             Create an account
           </Link>
+          <span className="mt-3 block text-text-muted">
+            Want early updates? <Link className="font-semibold text-secondary-container" href="/waitlist">Join our waitlist</Link>
+          </span>
         </footer>
       </div>
     </section>
