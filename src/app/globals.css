@@ -138,6 +138,28 @@ body {
   color: var(--color-text-main);
 }
 
+@media (max-width: 767px) {
+  .text-h1:not(.arena-type-critical) {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .text-h2:not(.arena-type-critical) {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .text-h3:not(.arena-type-critical) {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
+
 .progress-ring__circle {
   transition: stroke-dashoffset 0.35s;
   transform: rotate(-90deg);

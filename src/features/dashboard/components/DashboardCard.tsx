@@ -46,7 +46,7 @@ export function DashboardCard({
               </span>
             </div>
             <span
-              className={`rounded-full px-3 py-1 text-xs font-bold ${
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${
                 isFeatured
                   ? "border border-secondary/25 bg-secondary/10 text-secondary-container"
                   : "border border-outline-variant/50 bg-surface-container-low text-secondary"

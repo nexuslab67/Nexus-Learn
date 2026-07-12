@@ -31,6 +31,7 @@ export function BattleRoyaleGame() {
     players,
     selectedOption,
     statusMessage,
+    startPhase,
     submittedOption,
     timeRemaining,
     submitAnswer,
@@ -53,7 +54,7 @@ export function BattleRoyaleGame() {
 
   return (
     <>
-      <ArenaStartCountdown />
+      {startPhase === "STARTING" ? <ArenaStartCountdown /> : null}
       <ArenaFeedbackOverlay feedback={feedback} />
       <section className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
       <ArenaAvailabilityNotice message={match.availabilityNotice} />

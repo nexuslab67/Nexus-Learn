@@ -206,7 +206,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
             >
               {item.icon}
             </span>
-            <span className="text-[10px] font-bold uppercase">{item.label}</span>
+            <span className="text-[10px] font-semibold uppercase">{item.label}</span>
           </Link>
         );
       })}

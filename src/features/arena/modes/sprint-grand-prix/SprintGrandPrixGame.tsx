@@ -28,6 +28,7 @@ export function SprintGrandPrixGame() {
     raceCompleteMessage,
     selectedOption,
     statusMessage,
+    startPhase,
     submittedOption,
     totalQuestions,
     submitAnswer,
@@ -50,7 +51,7 @@ export function SprintGrandPrixGame() {
 
   return (
     <>
-      <ArenaStartCountdown />
+      {startPhase === "STARTING" ? <ArenaStartCountdown /> : null}
       <section className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
       <ArenaAvailabilityNotice message={match.availabilityNotice} />
       <header className="rounded-xl border border-secondary/30 bg-primary-container p-6 text-white shadow-[0_0_45px_rgba(0,227,253,0.14)]">

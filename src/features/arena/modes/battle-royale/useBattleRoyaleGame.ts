@@ -78,6 +78,7 @@ export function useBattleRoyaleGame() {
   const { connect, connectionError, isConnected, socket } = useSocket();
   const [currentQuestion, setCurrentQuestion] =
     useState<BattleRoyaleQuestionPayload | null>(null);
+  const [startPhase, setStartPhase] = useState<"WAITING" | "STARTING" | "PLAYING">("WAITING");
   const [players, setPlayers] = useState<ArenaLeaderboardEntry[]>([]);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [submittedOption, setSubmittedOption] = useState<string | null>(null);
@@ -104,6 +105,7 @@ export function useBattleRoyaleGame() {
     }
 
     const handleNextQuestion = (payload: BattleRoyaleQuestionPayload) => {
+      setStartPhase("PLAYING");
       rememberArenaQuestion(questionHistoryRef.current, payload.question);
       setCurrentQuestion(payload);
       setPlayers((currentPlayers) => {
@@ -183,7 +185,13 @@ export function useBattleRoyaleGame() {
       setError(getSocketMessage(payload, "Battle Royale socket error."));
     };
 
-    return registerSocketListeners(socket, {
+    const handleStartCountdown = () => {
+      setStartPhase("STARTING");
+      if (process.env.NODE_ENV === "development") console.info("[Battle Royale start] Countdown started", { at: Date.now() });
+    };
+
+    const detach = registerSocketListeners(socket, {
+      "pvp:startCountdown": handleStartCountdown,
       "pvp:nextQuestion": handleNextQuestion,
       "pvp:playerProgress": handlePlayerProgress,
       "pvp:playerAnswered": handlePlayerAnswered,
@@ -193,7 +201,12 @@ export function useBattleRoyaleGame() {
       "pvp:playerLeft": handlePlayerLeft,
       "pvp:error": handleError,
     });
-  }, [navigateToResults, socket, user?.id]);
+    if (match?.roomId) {
+      if (process.env.NODE_ENV === "development") console.info("[Battle Royale start] Listeners attached; player ready", { roomId: match.roomId, at: Date.now() });
+      socket.emit("pvp:playerReady", { roomId: match.roomId });
+    }
+    return detach;
+  }, [match?.roomId, navigateToResults, socket, user?.id]);
 
   useEffect(() => () => {
     if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
@@ -285,6 +298,7 @@ export function useBattleRoyaleGame() {
     players: effectivePlayers,
     selectedOption,
     statusMessage,
+    startPhase,
     submittedOption,
     timeRemaining,
     submitAnswer,

@@ -420,7 +420,7 @@ export function ArenaResults() {
         <span className="font-label-sm text-label-sm text-secondary">
           Arena results
         </span>
-        <h1 className="mt-3 font-h1 text-h1 text-primary">
+        <h1 className="arena-type-critical mt-3 font-h1 text-h1 text-primary">
           {resultTitle}
         </h1>
         <p className="mt-3 text-body-lg text-on-surface-variant">
