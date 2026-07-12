@@ -86,6 +86,8 @@ export const DEFAULT_ARENA_CONFIG = {
   topicIds: [] as string[],
 };
 
+export const BATTLE_ROYALE_QUESTION_POOL_SIZE = 30;
+
 export const ARENA_MATCH_READY_KEY = "nexus_arena_match_ready";
 
 export const ARENA_MATCH_RESULT_KEY = "nexus_arena_match_result";

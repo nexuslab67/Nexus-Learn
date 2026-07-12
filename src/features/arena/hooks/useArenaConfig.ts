@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { getArenaAvailability, getArenaTopics, type ArenaAvailableSubject } from "@/src/lib/api/arena";
 import { cachedRequest } from "@/src/lib/client-cache";
 import type { ArenaDifficulty, ArenaMatchType, ArenaMode, ArenaTier } from "@/src/types/arena";
-import { DEFAULT_ARENA_CONFIG } from "../constants";
+import { BATTLE_ROYALE_QUESTION_POOL_SIZE, DEFAULT_ARENA_CONFIG } from "../constants";
 import type { ArenaConfig, ArenaConfigPayload, ArenaSubject, ArenaTopic } from "../types";
 
 const ARENA_CONFIG_KEY = "nexus_arena_config";
@@ -156,6 +156,11 @@ export function useArenaConfig() {
       return null;
     }
 
+    const effectiveTotalQuestions =
+      config.mode === "BATTLE_ROYALE"
+        ? BATTLE_ROYALE_QUESTION_POOL_SIZE
+        : config.totalQuestions;
+
     return {
       matchType: config.matchType,
       mode: config.mode,
@@ -163,7 +168,7 @@ export function useArenaConfig() {
       subjectId: config.subjectId,
       subjectName: config.subjectName,
       difficulty: config.difficulty,
-      totalQuestions: config.totalQuestions,
+      totalQuestions: effectiveTotalQuestions,
       secondsPerQuestion: config.secondsPerQuestion,
       topicIds: config.topicIds,
       presetConfig: {
@@ -172,7 +177,7 @@ export function useArenaConfig() {
         subjectId: config.subjectId,
         subjectName: config.subjectName,
         difficulty: config.difficulty,
-        totalQuestions: config.totalQuestions,
+        totalQuestions: effectiveTotalQuestions,
         secondsPerQuestion: config.secondsPerQuestion,
         topicIds: config.topicIds,
       },

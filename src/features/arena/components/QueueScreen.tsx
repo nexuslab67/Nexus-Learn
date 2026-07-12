@@ -109,9 +109,11 @@ export function QueueScreen() {
           <span className="rounded-lg border border-white/10 bg-surface-container-low/60 px-3 py-2">
             Difficulty: {formatConfigLabel(queuePayload.difficulty ?? "MEDIUM")}
           </span>
-          <span className="rounded-lg border border-white/10 bg-surface-container-low/60 px-3 py-2">
-            Questions requested: {queuePayload.totalQuestions}
-          </span>
+          {queuePayload.mode !== "BATTLE_ROYALE" ? (
+            <span className="rounded-lg border border-white/10 bg-surface-container-low/60 px-3 py-2">
+              Questions requested: {queuePayload.totalQuestions}
+            </span>
+          ) : null}
           <span className="rounded-lg border border-white/10 bg-surface-container-low/60 px-3 py-2">
             Time per question: {queuePayload.secondsPerQuestion ?? 15}s
           </span>
